@@ -1,19 +1,19 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MessageSquare, ArrowUpRight, Compass, MapPin } from 'lucide-react';
+import { Mail, Phone, MessageSquare, ArrowUpRight, MapPin } from 'lucide-react';
 import { designerProfile } from '../data/projectsData';
 
 export default function Footer() {
   const currentYear = 2026;
 
   return (
-    <footer className="bg-[#181614] text-[#D6D0C7] pt-20 pb-12 border-t border-[#292524]">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-[#292524]">
+    <footer className="bg-[#181614] dark:bg-[#0A0908] text-[#D6D0C7] pt-16 sm:pt-20 pb-12 border-t border-[#292524]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 pb-12 sm:pb-16 border-b border-[#292524]">
           {/* Col 1: Brand & Studio Description */}
-          <div className="md:col-span-5 space-y-6">
+          <div className="md:col-span-5 space-y-4 sm:space-y-6">
             <div className="space-y-2">
-              <span className="font-serif text-3xl font-normal text-[#FAF8F5] tracking-wide block">
+              <span className="font-serif text-2xl sm:text-3xl font-normal text-[#FAF8F5] tracking-wide block">
                 {designerProfile.name}
               </span>
               <p className="text-xs uppercase tracking-widest text-[#A8A29E] font-medium">
@@ -68,17 +68,17 @@ export default function Footer() {
                 href={`mailto:${designerProfile.email}`}
                 className="flex items-center space-x-3 text-[#A8A29E] hover:text-[#FAF8F5] transition-colors group"
               >
-                <div className="w-8 h-8 rounded-full bg-[#292524] flex items-center justify-center text-[#D6D0C7] group-hover:bg-[#4A5D4E] group-hover:text-white transition-colors">
+                <div className="w-8 h-8 rounded-full bg-[#292524] flex items-center justify-center text-[#D6D0C7] group-hover:bg-[#4A5D4E] group-hover:text-white transition-colors flex-shrink-0">
                   <Mail className="w-4 h-4" />
                 </div>
-                <span>{designerProfile.email}</span>
+                <span className="truncate">{designerProfile.email}</span>
               </a>
 
               <a
                 href={`tel:${designerProfile.phone}`}
                 className="flex items-center space-x-3 text-[#A8A29E] hover:text-[#FAF8F5] transition-colors group"
               >
-                <div className="w-8 h-8 rounded-full bg-[#292524] flex items-center justify-center text-[#D6D0C7] group-hover:bg-[#4A5D4E] group-hover:text-white transition-colors">
+                <div className="w-8 h-8 rounded-full bg-[#292524] flex items-center justify-center text-[#D6D0C7] group-hover:bg-[#4A5D4E] group-hover:text-white transition-colors flex-shrink-0">
                   <Phone className="w-4 h-4" />
                 </div>
                 <span>+91 {designerProfile.phone}</span>
@@ -90,7 +90,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="flex items-center space-x-3 text-[#A8A29E] hover:text-[#FAF8F5] transition-colors group"
               >
-                <div className="w-8 h-8 rounded-full bg-[#292524] flex items-center justify-center text-[#D6D0C7] group-hover:bg-[#25D366] group-hover:text-white transition-colors">
+                <div className="w-8 h-8 rounded-full bg-[#292524] flex items-center justify-center text-[#D6D0C7] group-hover:bg-[#25D366] group-hover:text-white transition-colors flex-shrink-0">
                   <MessageSquare className="w-4 h-4" />
                 </div>
                 <span>Chat via WhatsApp</span>
@@ -101,9 +101,9 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#78716C] gap-4">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#78716C] gap-4 text-center sm:text-left">
           <p>© {currentYear} Sowmiya G. All rights reserved.</p>
-          <p className="flex items-center space-x-2">
+          <p className="flex items-center justify-center space-x-2">
             <span>Interior Architecture & 3D Visualization</span>
             <span>•</span>
             <span>Chennai, India</span>

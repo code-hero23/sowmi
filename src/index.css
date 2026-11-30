@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
   :root {
     --bg-primary: #FAF8F5;
@@ -12,11 +14,28 @@
     --border-subtle: #E7E3DC;
   }
 
+  .dark {
+    --bg-primary: #121110;
+    --bg-secondary: #1C1A18;
+    --text-primary: #FAF8F5;
+    --text-secondary: #A8A29E;
+    --accent-olive: #728C76;
+    --accent-olive-dark: #556B5A;
+    --accent-terracotta: #D98268;
+    --border-subtle: #292524;
+  }
+
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     background-color: #FAF8F5;
     color: #1C1917;
     overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .dark body {
+    background-color: #121110;
+    color: #FAF8F5;
   }
 
   h1, h2, h3, .font-serif {
@@ -26,15 +45,30 @@
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAF8F5;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
   background: #D6D0C7;
   border-radius: 4px;
 }
+.dark ::-webkit-scrollbar-thumb {
+  background: #3F3B37;
+}
 ::-webkit-scrollbar-thumb:hover {
   background: #B8B0A5;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #57534E;
+}
+
+/* Touch device active feedback */
+@media (hover: none) {
+  .touch-press:active {
+    opacity: 0.8;
+    transform: scale(0.98);
+  }
 }
