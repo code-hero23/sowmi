@@ -65,10 +65,14 @@
   background: #57534E;
 }
 
-/* Touch device active feedback */
-@media (hover: none) {
-  .touch-press:active {
-    opacity: 0.8;
-    transform: scale(0.98);
-  }
+/* Hide Netlify feedback drawer / badge / preview pill */
+[data-netlify-deploy-id],
+#netlify-drawer,
+.netlify-badge,
+iframe[src*="netlify"],
+div[class*="netlify-drawer"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
+

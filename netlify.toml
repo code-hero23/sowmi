@@ -1,6 +1,7 @@
 [build]
   publish = "dist"
   command = "npx --yes vite build"
+  environment = { NETLIFY_DRAWER = "false" }
 
 [[redirects]]
   from = "/*"
